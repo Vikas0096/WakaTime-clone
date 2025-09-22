@@ -1,0 +1,343 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Rubik", sans-serif;
+  background: linear-gradient(135deg, #4a79a8, #527da4);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 9%;
+
+  top: 0;
+  left: 0;
+  letter-spacing: 1px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+nav .logo {
+  font-size: 36px;
+  font-weight: 400;
+  color: white;
+  cursor: pointer;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 20px;
+  font-size: 14px;
+  
+  
+
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 400;
+  transition: color 0.3s;
+
+}
+
+.login{
+  font-weight: 600;
+  color: white;
+  background: #527da4;
+  padding: 6px 8px;
+  
+  border: 1px solid white;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+nav ul li a:hover {
+  color: rgb(194, 193, 193);
+}
+
+.login:hover{
+  color: rgb(194, 193, 193);
+}
+
+/* Mobile Nav (Hamburger) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+}
+
+
+/* Content */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  color: white;
+  z-index: 1;
+  height: 82.5vh;
+}
+
+.content h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.content p {
+  font-size: clamp(1.5rem, 3.6vw, 1.5rem);
+  margin: 20px 40px;
+  font-weight: 500;
+  padding: 12px 0;
+  color: #b6d6f7;
+  z-index: 1;
+
+}
+
+.btn {
+  margin-top: 12px;
+  padding: 20px 40px;
+  background: #ff6A14;
+  border: none;
+  border-radius: 3px;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 1;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+  background: #f05323;
+ 
+}
+
+/* Bar chart background */
+svg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 50vh;
+  z-index: 0;
+}
+
+/* Layer colors */
+.layer-1 rect { fill: rgb(71, 120, 172); opacity: 0.8; }
+.layer-2 rect { fill: rgb(61, 105, 150); opacity: 0.7; }
+.layer-3 rect { fill: rgb(56, 100, 143); opacity: 0.5; }
+.layer-4 rect { fill: rgb(51, 95, 136); opacity: 0.4; }
+
+/* Bar grow animation */
+@keyframes grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+svg rect {
+  transform-origin: bottom;
+  animation: grow 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+
+#hero{
+  background-color: #35434f;
+  height: 85vh; /* Full viewport height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px; /* Prevent overlap with navbar */
+  position: relative;
+  overflow: hidden;
+}
+#hero img{
+  width: 650px;
+  height: auto;
+  padding: 2.5%;
+  object-fit: contain;
+}
+
+.advantage{
+  background-color: #527da4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10vh 0px;
+  color: white;
+}
+
+.advantage h3{
+  font-weight: 300;
+  font-size: 36px;
+  padding: 5px;
+}
+.slide-down {
+  opacity: 0;
+  transform: translateY(-50px);  /* start: from top */
+  animation: slideDown 1s ease-out forwards; /* run animation */
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.advantage ul li{
+  font-weight: 400;
+  font-size: 18px;
+  padding:  0.4em;
+}
+.advantage ul li::marker{
+content: "✔";
+
+}
+
+.review{
+  background-color: #35434f;
+  padding: 10vh 0px; 
+    text-align: center;
+  color: white;
+   margin: 0;
+ 
+ 
+}
+.review h3{
+  font-weight: 300;
+  font-size: 36px;
+  padding: 5px;
+}
+
+.reviewCollection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    
+    gap: 40px;
+    font-size: large;
+    margin: 0 auto;
+}
+.reviewCard {
+    max-width: 350px;
+    text-align: center;
+    position: relative; /* Needed for positioning the quote marks */
+    padding-left: 20px;
+    line-height: 1.5;
+    font-weight:200;
+}
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+}
+
+.author-info img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.name {
+  font-weight: 400;
+  color: #fff;
+}
+
+.profession {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+.quotation{
+  font-size: 50px;
+}
+
+.opensource{
+  background-color: white;
+  padding: 10vh 0px; 
+    text-align: center;
+  color: black;
+   margin: 0;
+
+}
+
+.opensource h3{
+font-weight: 300;
+  font-size: 36px;
+  padding: 5px;
+
+}
+
+
+
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.8);
+    width: 200px;
+    padding: 20px;
+    transition: right 0.3s ease;
+  }
+
+  nav ul.active {
+    right: 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .content h1 {
+    font-size: 1.8rem;
+  }
+  .content p {
+    font-size: 1rem;
+  }
+  .btn {
+    padding: 12px 25px;
+    font-size: 0.9rem;
+  }
+}
+
+
